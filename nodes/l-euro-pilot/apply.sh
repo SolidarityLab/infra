@@ -59,6 +59,16 @@ cd "$D"
 docker compose pull -q --ignore-buildable
 docker compose build -q api
 docker compose up -d --remove-orphans
+# The Caddyfile is a bind mount of a file that install(1) replaces, so a running
+# container keeps the old copy: restart Caddy when the file differs from the
+# version it was last (re)started with.
+STAMP=/var/lib/leuro-agent/caddyfile.sha256
+if [ "$(sha256sum < "$D/Caddyfile")" != "$(cat "$STAMP" 2>/dev/null)" ]; then
+  echo "Caddyfile changed: restarting caddy"
+  docker compose restart caddy
+  install -d /var/lib/leuro-agent
+  sha256sum < "$D/Caddyfile" > "$STAMP"
+fi
 for i in $(seq 1 30); do
   docker compose ps --format '{{.Service}} {{.Health}}' | grep -q '^db healthy' && break; sleep 2
 done
