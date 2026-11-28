@@ -37,6 +37,9 @@ in `status.json`.
 - Caddy 2 with automatic HTTPS for the hostname in `nodes/l-euro-pilot/DOMAIN`
 - PostgreSQL 17, not published outside the Docker network
 - nightly `pg_dump` at 03:17, 7 days kept on the node (off-site copies: to do)
+- L-euro reference depositary (`/v0/` API, `/app/` demo), built on the node from
+  the commit of SolidarityLab/L-euro pinned in `nodes/l-euro-pilot/LEURO_COMMIT`.
+  To upgrade it, change that file in a pull request.
 - static status page
 
 Host hardening (user `csdt`, key-only SSH, no root login, UFW 22/80/443,
