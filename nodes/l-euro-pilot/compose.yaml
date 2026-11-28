@@ -11,6 +11,23 @@ services:
       - ./site:/srv/site:ro
       - caddy_data:/data
       - caddy_config:/config
+  api:
+    # L-euro reference depositary, built on the node from the pinned commit
+    # of SolidarityLab/L-euro (see LEURO_COMMIT and apply.sh).
+    build:
+      context: /opt/l-euro-src
+      dockerfile: reference/depositary/Dockerfile
+    image: l-euro-depositary:local
+    restart: unless-stopped
+    # no published ports: Caddy proxies /v0/ and /app/ to it
+    environment:
+      DATABASE_URL: "postgresql://leuro:${POSTGRES_PASSWORD}@db:5432/leuro"
+      DOMAIN: "${DOMAIN}"
+      ADMIN_TOKEN: "${ADMIN_TOKEN}"
+      DEMO: "1"
+    depends_on:
+      db:
+        condition: service_healthy
   db:
     image: postgres:17
     restart: unless-stopped

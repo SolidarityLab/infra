@@ -1,11 +1,20 @@
 {$DOMAIN} {
-	root * /srv/site
-	file_server
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
 	}
-	@status path /status.json
-	header @status Cache-Control no-store
+	handle /v0/* {
+		reverse_proxy api:8000
+	}
+	handle /app/* {
+		reverse_proxy api:8000
+	}
+	redir /app /app/
+	handle {
+		root * /srv/site
+		file_server
+		@status path /status.json
+		header @status Cache-Control no-store
+	}
 }
