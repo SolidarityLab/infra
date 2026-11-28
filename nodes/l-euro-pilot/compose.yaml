@@ -28,20 +28,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-  supplier:
-    # L-euro reference supplier dashboard (separate service and database)
-    build:
-      context: /opt/l-euro-src
-      dockerfile: reference/supplier/Dockerfile
-    image: l-euro-supplier:local
-    restart: unless-stopped
-    environment:
-      DATABASE_URL: "postgresql://leuro:${POSTGRES_PASSWORD}@db:5432/supplier"
-      DEPOSITARY_URL: "http://api:8000"
-      DOMAIN: "${DOMAIN}"
-    depends_on:
-      db:
-        condition: service_healthy
   db:
     image: postgres:17
     restart: unless-stopped

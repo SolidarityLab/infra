@@ -10,11 +10,14 @@
 	handle /app/* {
 		reverse_proxy api:8000
 	}
-	handle /supplier/* {
-		reverse_proxy supplier:8100
+	handle /v/* {
+		reverse_proxy api:8000
+	}
+	handle /issuer/* {
+		reverse_proxy api:8000
 	}
 	redir /app /app/
-	redir /supplier /supplier/
+	redir /issuer /issuer/
 	handle {
 		root * /srv/site
 		file_server

@@ -57,7 +57,7 @@ systemctl enable --now leuro-backup.timer >/dev/null
 # 5. Start / update the stack
 cd "$D"
 docker compose pull -q --ignore-buildable
-docker compose build -q api supplier
+docker compose build -q api
 docker compose up -d --remove-orphans
 # The Caddyfile is a bind mount of a file that install(1) replaces, so a running
 # container keeps the old copy: restart Caddy when the file differs from the
@@ -79,7 +79,5 @@ code=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 10 --retry
 echo "https: $code"
 api=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-all-errors "https://$(cat "$HERE/DOMAIN")/v0/health" || true)
 echo "api: $api"
-sup=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-all-errors "https://$(cat "$HERE/DOMAIN")/supplier/api/health" || true)
-echo "supplier: $sup"
 ufw status | sed -n '1,4p' || true
-[ "$code" = 200 ] && [ "$api" = 200 ] && [ "$sup" = 200 ]
+[ "$code" = 200 ] && [ "$api" = 200 ]
