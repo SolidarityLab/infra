@@ -14,7 +14,7 @@
 	handle {
 		root * /srv/site
 		file_server
-		@status path /status.json
+		@status path /status.json /health.json
 		header @status Cache-Control no-store
 	}
 }
