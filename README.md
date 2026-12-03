@@ -23,6 +23,10 @@ passwords are stored here.
    `nodes/<name>/apply.sh` and publishes the result at `https://<node>/status.json`
    (commit, ok/failed, last log lines). Full log on the server:
    `/var/log/leuro-agent.log`.
+4. Every run (every 5 minutes, also when nothing changed) the agent rewrites
+   `https://<node>/health.json`: boot time and uptime, deployed commit, the
+   last nightly backup (result, time, file size, how many are kept), free disk
+   and container states. It contains no secrets.
 
 **Trust boundary:** anyone who can merge to `main` can change the servers.
 Keep branch protection on `main` and review every change.
