@@ -39,6 +39,8 @@ in `status.json`.
 
 - Docker Engine and Compose v2 (Ubuntu packages)
 - Caddy 2 with automatic HTTPS for the hostname in `nodes/l-euro-pilot/DOMAIN`
+  (`demo.l-euro.eu`); the former Scaleway hostname serves only `status.json`
+  and redirects everything else there
 - PostgreSQL 17, not published outside the Docker network
 - nightly `pg_dump` at 03:17, 7 days kept on the node (off-site copies: to do)
 - L-euro reference depositary (`/v0/` API, `/app/` holder app and demo till,

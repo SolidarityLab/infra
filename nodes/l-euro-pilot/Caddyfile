@@ -25,3 +25,17 @@
 		header @status Cache-Control no-store
 	}
 }
+
+# Former Scaleway hostname of the node: keeps status.json reachable and sends
+# everything else to the public domain. Passkeys are bound to {$DOMAIN}, so
+# the holder app must not be used on this hostname.
+c95feb80-ba05-443a-b9df-ca047a1c2d57.pub.instances.scw.cloud {
+	handle /status.json {
+		root * /srv/site
+		header Cache-Control no-store
+		file_server
+	}
+	handle {
+		redir https://{$DOMAIN}{uri} permanent
+	}
+}
