@@ -68,6 +68,12 @@ if [ "$KIDOOBI_COMMIT" != PENDING ]; then
   find "$D/kidoobi" -mindepth 1 -delete
   cp -r "$KSRC/dist/." "$D/kidoobi/"
   chmod -R u=rwX,go=rX "$D/kidoobi"
+elif [ -d "$HERE/kidoobi" ]; then
+  # temporary: until SolidarityLab/kidoobi exists, serve the copy in this repo
+  echo "kidoobi: KIDOOBI_COMMIT is PENDING, serving nodes/l-euro-pilot/kidoobi/"
+  find "$D/kidoobi" -mindepth 1 -delete
+  cp -r "$HERE/kidoobi/." "$D/kidoobi/"
+  chmod -R u=rwX,go=rX "$D/kidoobi"
 else
   echo "kidoobi: KIDOOBI_COMMIT is PENDING, site skipped"
 fi

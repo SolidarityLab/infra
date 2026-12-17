@@ -1,0 +1,40 @@
+/* Kidoobi — генерирано от tokens.json на дизайн системата */
+:root{color-scheme:dark;--bg-000:#1c1a1f;--bg-100:#26232b;--bg-200:#312d37;--bg-300:#3d3845;--line:#47414f;--ink:#ffffff;--ink-muted:#c3c0c8;--ink-subtle:#9f9ba6;--accent:#8f45ff;--accent-hover:#7a32e8;--accent-deep:#5c1fb8;--accent-text:#c9a3ff;--on-accent:#ffffff;--success:#6fcf7a;--warning:#f2b84b;--danger:#ff6b5e;--info:#5cb0ff;--board-light:#ebe5f5;--board-dark:#8466b3;--board-highlight:#f6dc5c;--goban:#dcb26a;--goban-line:#3b2a12;--stone-black:#1d1a22;--stone-white:#f7f4ee;--tabla-felt:#2b2732;--tabla-point-a:#8f45ff;--tabla-point-b:#5a5266;--card-table:#24402f;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-20:80px;--radius-sm:5px;--radius-md:10px;--radius-lg:16px;--radius-pill:999px;--shadow-panel:0 4px 12px rgba(0,0,0,0.25);--shadow-button:inset 0 -4px 0 #5c1fb8, 0 2px 0 rgba(0,0,0,0.25);--control-lg:56px;--control-md:44px;--board-max:720px;--panel-width:380px;--page-max:1200px;--dur-fast:80ms;--dur-base:160ms;--dur-slow:260ms;--font-display:Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--font-sans:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;--font-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(fonts/manrope-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+body{margin:0;background:var(--bg-100);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:24px}
+.kd-row{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap;padding:var(--space-4)}
+.kd-btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--control-md);padding:0 var(--space-4);border-radius:var(--radius-md);border:1px solid var(--line);background:var(--bg-300);color:var(--ink);cursor:pointer;transition:background var(--dur-base),transform var(--dur-fast)}
+.kd-btn:hover{background:var(--line)}
+.kd-btn:active{transform:translateY(1px)}
+.kd-btn:focus-visible,.kd-select:focus-visible,.kd-nav a:focus-visible,.kd-tile:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+.kd-btn-primary{min-height:var(--control-lg);padding:0 var(--space-8);font-family:var(--font-display);font-size:18px;font-weight:800;background:var(--accent);border-color:var(--accent-deep);color:var(--on-accent);box-shadow:var(--shadow-button)}
+.kd-btn-primary:hover{background:var(--accent-hover)}
+.kd-btn-ghost{background:transparent;border-color:transparent;color:var(--ink-muted)}
+.kd-btn-ghost:hover{background:var(--bg-300);color:var(--ink)}
+.kd-btn svg,.kd-ico{width:20px;height:20px;flex:none}
+.kd-panel{background:var(--bg-200);border-radius:var(--radius-md);padding:var(--space-4);box-shadow:var(--shadow-panel);display:flex;flex-direction:column;gap:var(--space-4)}
+.kd-panel h3{margin:0;font-family:var(--font-display);font-size:20px;line-height:26px;font-weight:700}
+.kd-muted{color:var(--ink-muted)}.kd-subtle{color:var(--ink-subtle);font-size:13px;line-height:18px;font-weight:600}
+.kd-nav{background:var(--bg-000);display:flex;flex-direction:column;gap:2px;padding:var(--space-2);width:200px;border-radius:var(--radius-md)}
+.kd-nav a{display:flex;align-items:center;gap:var(--space-3);min-height:var(--control-md);padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--ink-muted);text-decoration:none;font-weight:600}
+.kd-nav a:hover{background:var(--bg-300);color:var(--ink)}
+.kd-nav a[aria-current=page]{background:var(--bg-300);color:var(--ink)}
+.kd-nav a[aria-current=page] svg{color:var(--accent-text)}
+.kd-tile{display:flex;flex-direction:column;gap:var(--space-2);background:var(--bg-200);border-radius:var(--radius-md);padding:var(--space-3);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-panel);transition:background var(--dur-base)}
+.kd-tile:hover{background:var(--bg-300)}
+.kd-tile .art{aspect-ratio:16/10;border-radius:var(--radius-sm);overflow:hidden;display:grid;place-items:center}
+.kd-tile h3{margin:var(--space-1) 0 0;font-family:var(--font-display);font-size:20px;line-height:26px;font-weight:700}
+.kd-tile p{margin:0;color:var(--ink-muted);font-size:14px;line-height:20px}
+.kd-field{display:flex;flex-direction:column;gap:var(--space-1);font-size:13px;line-height:18px;font-weight:600;color:var(--ink-subtle)}
+.kd-select{font:inherit;font-size:16px;font-weight:400;min-height:var(--control-md);padding:0 var(--space-3);border-radius:var(--radius-md);border:1px solid var(--line);background:var(--bg-100);color:var(--ink)}
+.kd-badge{display:inline-flex;align-items:center;gap:var(--space-1);height:24px;padding:0 var(--space-2);border-radius:var(--radius-pill);font-size:13px;font-weight:600;background:var(--bg-300);color:var(--ink-muted)}
+.kd-badge-accent{background:var(--accent);color:var(--on-accent)}
+.kd-badge-success{color:var(--success)}.kd-badge-danger{color:var(--danger)}
+.kd-clock{display:inline-flex;align-items:center;justify-content:flex-end;min-width:104px;height:48px;padding:0 var(--space-3);border-radius:var(--radius-sm);background:var(--bg-000);color:var(--ink-muted);font-family:var(--font-mono);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.kd-clock-active{background:var(--ink);color:var(--bg-000)}
+.kd-clock-low{color:var(--danger)}
+.kd-board{border-radius:var(--radius-sm);overflow:hidden;display:block}
+@media (prefers-reduced-motion: reduce){.kd-btn,.kd-tile{transition:none}}

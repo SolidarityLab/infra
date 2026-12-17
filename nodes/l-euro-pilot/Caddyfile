@@ -17,6 +17,12 @@
 		reverse_proxy api:8000
 	}
 	redir /app /app/
+	# preview of the kidoobi.io site on this node's own hostname
+	redir /kidoobi /kidoobi/
+	handle_path /kidoobi/* {
+		root * /srv/kidoobi
+		file_server
+	}
 	redir /issuer /issuer/
 	handle {
 		root * /srv/site
