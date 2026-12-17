@@ -35,11 +35,20 @@ install -m 644 "$HERE/compose.yaml" "$D/compose.yaml"
 install -m 644 "$HERE/Caddyfile" "$D/Caddyfile"
 install -m 644 "$HERE/site/index.html" "$D/site/index.html"
 # kidoobi.io static site: sync contents in place (the directory itself is
-# bind-mounted into Caddy, so it must not be replaced)
+# bind-mounted into Caddy, so it must not be replaced).
+# Source: SolidarityLab/kidoobi, pinned by commit in KIDOOBI_COMMIT; its
+# built dist/ folder is the web root.
+KIDOOBI_COMMIT="$(cat "$HERE/KIDOOBI_COMMIT")"
+KSRC=/opt/kidoobi-src
+[ -d "$KSRC/.git" ] || git clone -q https://github.com/SolidarityLab/kidoobi.git "$KSRC"
+if [ "$(git -C "$KSRC" rev-parse HEAD)" != "$KIDOOBI_COMMIT" ]; then
+  git -C "$KSRC" fetch -q origin
+  git -C "$KSRC" checkout -q --detach "$KIDOOBI_COMMIT"
+fi
+echo "kidoobi source: $(git -C "$KSRC" rev-parse --short HEAD)"
 install -d -m 755 "$D/kidoobi"
 find "$D/kidoobi" -mindepth 1 -delete
-cp -r "$HERE/kidoobi/." "$D/kidoobi/"
-rm -f "$D/kidoobi/README.md"
+cp -r "$KSRC/dist/." "$D/kidoobi/"
 chmod -R u=rwX,go=rX "$D/kidoobi"
 install -m 700 "$HERE/backup.sh" "$D/backup.sh"
 if [ ! -f "$D/.env" ]; then

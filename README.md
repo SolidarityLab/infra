@@ -46,9 +46,10 @@ in `status.json`.
   the commit of SolidarityLab/L-euro pinned in `nodes/l-euro-pilot/LEURO_COMMIT`.
   To upgrade it, change that file in a pull request.
 - static status page
-- `kidoobi.io` (and `www.kidoobi.io`, redirected): static games site from
-  `nodes/l-euro-pilot/kidoobi/`, with its own Caddy site block and certificate.
-  Needs DNS A/AAAA records for both names pointing at this node.
+- `kidoobi.io` (and `www.kidoobi.io`, redirected): static games site, the `dist/`
+  folder of SolidarityLab/kidoobi at the commit pinned in
+  `nodes/l-euro-pilot/KIDOOBI_COMMIT`. To update the site, change that file in a
+  pull request. Needs DNS A/AAAA records for both names pointing at this node.
 
 Host hardening (user `csdt`, key-only SSH, no root login, UFW 22/80/443,
 fail2ban, unattended upgrades) was done once by hand on 2026-11-28.
