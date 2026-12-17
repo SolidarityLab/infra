@@ -9,6 +9,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./site:/srv/site:ro
+      - ./kidoobi:/srv/kidoobi:ro
       - caddy_data:/data
       - caddy_config:/config
   api:

@@ -17,6 +17,12 @@
 		reverse_proxy api:8000
 	}
 	redir /app /app/
+	# preview of the kidoobi.io site on this node's own hostname
+	redir /kidoobi /kidoobi/
+	handle_path /kidoobi/* {
+		root * /srv/kidoobi
+		file_server
+	}
 	redir /issuer /issuer/
 	handle {
 		root * /srv/site
@@ -24,4 +30,20 @@
 		@status path /status.json /health.json
 		header @status Cache-Control no-store
 	}
+}
+
+# kidoobi.io games site (static files from nodes/l-euro-pilot/kidoobi/)
+kidoobi.io {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+	encode zstd gzip
+	root * /srv/kidoobi
+	file_server
+}
+
+www.kidoobi.io {
+	redir https://kidoobi.io{uri} permanent
 }
