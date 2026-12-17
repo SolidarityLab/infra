@@ -34,6 +34,13 @@ install -d -m 700 "$D/backups"
 install -m 644 "$HERE/compose.yaml" "$D/compose.yaml"
 install -m 644 "$HERE/Caddyfile" "$D/Caddyfile"
 install -m 644 "$HERE/site/index.html" "$D/site/index.html"
+# kidoobi.io static site: sync contents in place (the directory itself is
+# bind-mounted into Caddy, so it must not be replaced)
+install -d -m 755 "$D/kidoobi"
+find "$D/kidoobi" -mindepth 1 -delete
+cp -r "$HERE/kidoobi/." "$D/kidoobi/"
+rm -f "$D/kidoobi/README.md"
+chmod -R u=rwX,go=rX "$D/kidoobi"
 install -m 700 "$HERE/backup.sh" "$D/backup.sh"
 if [ ! -f "$D/.env" ]; then
   ( umask 077

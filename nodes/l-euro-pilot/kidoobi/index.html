@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kidoobi игри</title>
+<meta name="claude:search" content="Витрина с класически игри за сайта Kidoobi: шах срещу компютъра, го на дъска 9, 13 или 19, табла срещу компютъра и пасианс Клондайк. Ярък лилав сайт с илюстрирани плочки за всяка игра, които отварят игралната маса. Прилича на портал за настолни игри в браузъра.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="chessboard.css">
+<link rel="stylesheet" href="markers.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff8ee,#17121f);--ink:light-dark(#21163a,#f6eefc);--soft:light-dark(#6a5b80,#bfb0d4);
+  --plum:#4a2585;--plum2:#5f33a6;--sun:#ffc63d;--coral:#ff5a4e;
+  --card:light-dark(#ffffff,#241c31);--line:light-dark(#eadfce,#3a2f4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--plum);color:#fff}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+.logo{font-size:30px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--sun);display:inline-grid;place-items:center;color:var(--plum);font-style:normal;font-size:20px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;font-weight:800;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff1f}
+nav a[aria-current=page]{background:var(--sun);color:var(--plum)}
+.hero{background:var(--plum);color:#fff;padding:24px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
+.hero p{font-size:18px;max-width:34em;color:#e9defa}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;margin-top:10px}
+.art{width:100%;height:auto;display:block}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:-34px;position:relative}
+.tile{background:var(--card);border-radius:22px;padding:18px;text-decoration:none;box-shadow:0 10px 30px #2a124d22;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.tile:hover{transform:translateY(-4px)}
+.tile svg{width:100%;height:120px;border-radius:14px}
+.tile h3{font-size:26px}
+.tile p{margin:0;color:var(--soft);font-size:15px}
+.tile small{margin-top:auto;font-weight:800;color:var(--coral)}
+section.more{padding:48px 0}
+.more h2{font-size:34px;margin-bottom:14px}
+.libs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.lib{border-top:4px solid var(--sun);padding:12px 0}
+.lib b{font-family:Fredoka,sans-serif;font-size:20px;display:block}
+.lib span{color:var(--soft);font-size:15px}
+.note{background:var(--card);border-radius:18px;padding:18px 20px;margin-top:22px;border-left:6px solid var(--coral)}
+footer{background:var(--plum);color:#e9defa;padding:26px 0;font-size:15px}
+/* игрална маса */
+.gamehead{background:var(--plum);color:#fff;padding:18px 0 22px}
+.gamehead h1{font-size:clamp(32px,4.4vw,46px)}
+.gamehead p{margin:6px 0 0;color:#e9defa}
+.game{padding-top:22px;padding-bottom:40px}
+.play{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:24px;align-items:start}
+.board-wrap{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 10px 30px #2a124d1c}
+.chessboard-host{width:100%;aspect-ratio:1}
+.panel{background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.status{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;margin:0;line-height:1.2}
+.field{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:12px}
+select{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{border:0;background:var(--coral);color:#fff;font-weight:800;padding:0 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hint{color:var(--soft);font-size:14px;margin:0}
+.score{font-weight:800;margin:0}
+.moves{max-height:220px;overflow:auto;margin:0;padding-left:28px;font-variant-numeric:tabular-nums;columns:2}
+/* го */
+.goban{width:100%;display:block}
+.goban .wood{fill:#e5b765}.goban line{stroke:#4a3415;stroke-width:1.2}.goban .hoshi{fill:#4a3415}
+.goban .stone.black{fill:#1d1a22}.goban .stone.white{fill:#fbf8f2;stroke:#8d7b62;stroke-width:1}
+.goban .stone.dead{opacity:.35}.goban .last.black{fill:#fff}.goban .last.white{fill:#1d1a22}
+.goban .hit{fill:transparent;cursor:pointer}.goban .terr.black{fill:#1d1a22}.goban .terr.white{fill:#fff;stroke:#555}
+/* табла */
+.tabla{width:100%;display:block}
+.tabla .frame{fill:#7a4524}.tabla .felt{fill:#f3e2c2}.tabla .bar{fill:#5c3219}
+.tabla .tri.a{fill:var(--plum2)}.tabla .tri.b{fill:var(--coral)}.tabla .tri.target{fill:var(--sun)}
+.tabla .tray{fill:#5c3219}.tabla .tray.target{fill:var(--sun)}
+.tabla .chk{stroke:#00000055;stroke-width:2;cursor:pointer}.tabla .chk.w{fill:#fffaf0}.tabla .chk.k{fill:#2a2233}
+.tabla .chk.sel{stroke:var(--sun);stroke-width:5}
+.tabla .cnt{font:800 18px Nunito,sans-serif;text-anchor:middle;fill:var(--coral)}
+.tabla .num{font:600 11px Nunito,sans-serif;text-anchor:middle;fill:#f3e2c2}
+.tabla .offw{fill:#fffaf0}.tabla .offk{fill:#2a2233}
+.dice{display:flex;align-items:center;gap:6px;min-height:52px;flex-wrap:wrap}
+.die{font-size:52px;line-height:1;color:var(--ink)}.dice small{color:var(--soft);font-weight:800}
+/* карти */
+.sol-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sol{background:#2f6f4f;border-radius:22px;padding:14px;--w:min(12.4vw,110px)}
+.sol .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1.2vw,14px)}
+.sol .tab{margin-top:16px;min-height:calc(var(--w)*3.8)}
+.sol .pile{position:relative;min-height:calc(var(--w)*1.4)}
+.card{aspect-ratio:5/7;border-radius:clamp(5px,.9vw,10px);background:#fff;color:#1f1a26;position:relative;cursor:pointer;user-select:none;box-shadow:0 1px 3px #0005;font-family:Fredoka,sans-serif;font-weight:600}
+.card span{position:absolute;top:4%;left:8%;font-size:clamp(11px,1.9vw,20px);line-height:1}
+.card b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(18px,4vw,44px);opacity:.9}
+.card.face{background:#fff}.card img{width:100%;height:100%;display:block;pointer-events:none;border-radius:inherit}
+.card.back{background:repeating-linear-gradient(45deg,var(--plum) 0 6px,var(--plum2) 6px 12px);border:3px solid #fff}
+.card.back i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.card.empty{background:#ffffff1a;border:2px dashed #ffffff66;color:#ffffffaa;display:grid;place-items:center;box-shadow:none;font-size:clamp(16px,3vw,30px)}
+.card.sel{outline:4px solid var(--sun)}
+.pile .card{position:absolute;left:0;right:0;top:calc(var(--d)*clamp(6px,1.4vw,12px) + var(--u)*clamp(16px,3.8vw,34px))}
+.slot.gap{visibility:hidden}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.play{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:48px}nav{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#home"><i>k</i>kidoobi</a>
+  <nav>
+    <a href="#home">Начало</a><a href="#chess">Шах</a><a href="#go">Го</a><a href="#tabla">Табла</a><a href="#cards">Карти</a>
+  </nav>
+</div></header>
+
+<main>
+<div data-view="home">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>Класическите игри, на една маса</h1>
+      <p>Шах, го, табла и карти, направо в браузъра. Играй срещу компютъра или с приятел на едно устройство. Скоро тук ще дойде и нашата собствена игра.</p>
+      <a class="cta" href="#chess">Започни партия шах</a>
+    </div>
+    <svg class="art" viewBox="0 0 560 330" role="img" aria-label="Шахматен кон, камъни за го, зарове и карти върху маса">
+      <ellipse cx="280" cy="300" rx="260" ry="26" fill="#2f1760"/>
+      <g transform="translate(40 60) rotate(-8)"><rect width="120" height="168" rx="14" fill="#fff"/><text x="16" y="36" font-family="Fredoka" font-size="30" fill="#d8342b">A♥</text><text x="60" y="118" font-size="70" text-anchor="middle" fill="#d8342b">♥</text></g>
+      <g transform="translate(110 70) rotate(6)"><rect width="120" height="168" rx="14" fill="#fff"/><text x="16" y="36" font-family="Fredoka" font-size="30" fill="#21163a">K♠</text><text x="60" y="118" font-size="70" text-anchor="middle" fill="#21163a">♠</text></g>
+      <g transform="translate(250 20)"><text x="80" y="240" font-size="250" text-anchor="middle" fill="#ffc63d" stroke="#21163a" stroke-width="5">♞</text></g>
+      <circle cx="430" cy="262" r="34" fill="#1d1a22"/><circle cx="420" cy="252" r="9" fill="#ffffff30"/>
+      <circle cx="488" cy="240" r="34" fill="#fbf8f2" stroke="#c9bba5" stroke-width="2"/>
+      <g transform="translate(350 64) rotate(14)"><rect width="78" height="78" rx="16" fill="#ff5a4e"/><g fill="#fff"><circle cx="20" cy="20" r="8"/><circle cx="58" cy="58" r="8"/><circle cx="39" cy="39" r="8"/></g></g>
+      <g transform="translate(450 110) rotate(-12)"><rect width="70" height="70" rx="14" fill="#fff"/><g fill="#4a2585"><circle cx="18" cy="18" r="7"/><circle cx="52" cy="52" r="7"/><circle cx="52" cy="18" r="7"/><circle cx="18" cy="52" r="7"/></g></g>
+    </svg>
+  </div></section>
+
+  <div class="wrap">
+    <div class="tiles">
+      <a class="tile" href="#chess">
+        <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#ecdab9"/><g fill="#c5a076"><rect x="0" y="0" width="40" height="40"/><rect x="80" y="0" width="40" height="40"/><rect x="160" y="0" width="40" height="40"/><rect x="40" y="40" width="40" height="40"/><rect x="120" y="40" width="40" height="40"/><rect x="0" y="80" width="40" height="40"/><rect x="80" y="80" width="40" height="40"/><rect x="160" y="80" width="40" height="40"/></g><text x="100" y="96" font-size="86" text-anchor="middle" fill="#21163a">♛</text></svg>
+        <h3>Шах</h3><p>Срещу компютъра на три нива, с бели или с черни.</p><small>Играй</small>
+      </a>
+      <a class="tile" href="#go">
+        <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#e5b765"/><g stroke="#4a3415" stroke-width="1.5"><path d="M20 20H180M20 50H180M20 80H180M20 110H180M20 0V120M60 0V120M100 0V120M140 0V120M180 0V120"/></g><circle cx="60" cy="50" r="17" fill="#1d1a22"/><circle cx="100" cy="50" r="17" fill="#fbf8f2"/><circle cx="100" cy="80" r="17" fill="#1d1a22"/><circle cx="140" cy="80" r="17" fill="#fbf8f2"/></svg>
+        <h3>Го</h3><p>Дъски 9, 13 и 19. Срещу компютъра или двама на едно устройство.</p><small>Играй</small>
+      </a>
+      <a class="tile" href="#tabla">
+        <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#f3e2c2"/><path d="M0 0L16 70L32 0ZM64 0L80 70L96 0ZM128 0L144 70L160 0Z" fill="#5f33a6"/><path d="M32 0L48 70L64 0ZM96 0L112 70L128 0ZM160 0L176 70L192 0Z" fill="#ff5a4e"/><circle cx="16" cy="104" r="13" fill="#2a2233"/><circle cx="48" cy="104" r="13" fill="#fffaf0" stroke="#0003"/><circle cx="48" cy="78" r="13" fill="#fffaf0" stroke="#0003"/><rect x="120" y="86" width="28" height="28" rx="6" fill="#fff" stroke="#0002"/><rect x="156" y="86" width="28" height="28" rx="6" fill="#fff" stroke="#0002"/><circle cx="134" cy="100" r="4" fill="#21163a"/><circle cx="163" cy="93" r="4" fill="#21163a"/><circle cx="177" cy="107" r="4" fill="#21163a"/></svg>
+        <h3>Табла</h3><p>Класическата длъга табла срещу компютъра.</p><small>Играй</small>
+      </a>
+      <a class="tile" href="#cards">
+        <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#2f6f4f"/><g transform="translate(50 18) rotate(-12)"><rect width="56" height="80" rx="7" fill="#fff"/><text x="28" y="54" font-size="34" text-anchor="middle" fill="#d8342b">♦</text></g><g transform="translate(78 14)"><rect width="56" height="80" rx="7" fill="#fff"/><text x="28" y="54" font-size="34" text-anchor="middle" fill="#21163a">♣</text></g><g transform="translate(108 20) rotate(12)"><rect width="56" height="80" rx="7" fill="#fff"/><text x="28" y="54" font-size="34" text-anchor="middle" fill="#d8342b">♥</text></g></svg>
+        <h3>Карти</h3><p>Пасианс „Клондайк“. Белот и сантасе идват по-късно.</p><small>Играй</small>
+      </a>
+    </div>
+  </div>
+
+  <section class="more"><div class="wrap">
+    <h2>Построено върху свободни библиотеки</h2>
+    <div class="libs">
+      <div class="lib"><b>chess.js</b><span>Правилата на шаха. Лиценз BSD-2.</span></div>
+      <div class="lib"><b>cm-chessboard</b><span>Шахматната дъска и фигурите. Лиценз MIT.</span></div>
+      <div class="lib"><b>tenuki</b><span>Правилата на го, ко и броенето на точки. Лиценз MIT.</span></div>
+      <div class="lib"><b>Карти на Adrian Kennard</b><span>Класическото английско тесте в SVG, чрез @letele/playing-cards. Обществено достояние (CC0).</span></div>
+      <div class="lib"><b>boardgame.io</b><span>Ходове, зарове и ред на играчите в таблата. Лиценз MIT. Основа и за бъдещата ни игра.</span></div>
+    </div>
+    <p class="note">Всички библиотеки тук са с разрешителни лицензи, така че кодът на сайта може да остане затворен. Компютърните противници са прости и наши. По-силни двигатели като Stockfish и GNU Backgammon са под GPL и ще изискват отворен код, ако влязат в сайта.</p>
+  </div></section>
+</div>
+
+<div data-view="chess" hidden>
+  <div class="gamehead"><div class="wrap"><h1>Шах</h1><p>Влачи или докосни фигура. Точките показват къде може да отиде.</p></div></div>
+  <div class="wrap game"></div>
+</div>
+<div data-view="go" hidden>
+  <div class="gamehead"><div class="wrap"><h1>Го</h1><p>Обгради повече територия от противника. Черните започват.</p></div></div>
+  <div class="wrap game"></div>
+</div>
+<div data-view="tabla" hidden>
+  <div class="gamehead"><div class="wrap"><h1>Табла</h1><p>Изведи всичките си 15 пула преди компютъра.</p></div></div>
+  <div class="wrap game"></div>
+</div>
+<div data-view="cards" hidden>
+  <div class="gamehead"><div class="wrap"><h1>Пасианс</h1><p>Подреди четирите бои от аса до попа.</p></div></div>
+  <div class="wrap game"></div>
+</div>
+</main>
+
+<footer><div class="wrap">kidoobi.io · прототип на витрината с игри · декември 2026</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

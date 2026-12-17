@@ -25,3 +25,19 @@
 		header @status Cache-Control no-store
 	}
 }
+
+# kidoobi.io games site (static files from nodes/l-euro-pilot/kidoobi/)
+kidoobi.io {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+	encode zstd gzip
+	root * /srv/kidoobi
+	file_server
+}
+
+www.kidoobi.io {
+	redir https://kidoobi.io{uri} permanent
+}
