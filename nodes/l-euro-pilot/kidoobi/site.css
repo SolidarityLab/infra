@@ -1,0 +1,80 @@
+/* Оформление на сайта върху токените и компонентите на дизайн системата */
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg-100)}
+body{overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display)}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--bg-000);padding:var(--space-4) var(--space-2);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:var(--space-4)}
+.rail .kd-nav{width:auto;padding:0}
+.logo{display:flex;align-items:center;gap:var(--space-2);padding:0 var(--space-3);font-family:var(--font-display);font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;min-height:var(--control-md)}
+.mark{width:22px;height:22px;border-radius:var(--radius-sm);background:conic-gradient(var(--accent) 0 25%,var(--board-light) 0 50%,var(--accent) 0 75%,var(--board-light) 0)}
+main{padding:var(--space-8) var(--space-6);max-width:calc(var(--page-max) + 48px);width:100%}
+.vhead{margin-bottom:var(--space-6)}
+.vhead h1{margin:0;font-size:42px;line-height:48px;font-weight:800}
+.vhead p{margin:var(--space-2) 0 0;color:var(--ink-muted);max-width:40em}
+.hero .kd-btn{margin-top:var(--space-6);text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
+.foot{margin-top:var(--space-20);padding-top:var(--space-4);border-top:1px solid var(--line);color:var(--ink-subtle);font-size:13px;line-height:18px}
+/* игрална маса */
+.play{display:grid;grid-template-columns:minmax(0,var(--board-max)) var(--panel-width);gap:var(--space-6);align-items:start}
+.board-wrap{border-radius:var(--radius-sm);overflow:hidden}
+.chessboard-host{width:100%;aspect-ratio:1}
+.panel .status{margin:0;font-family:var(--font-display);font-size:20px;line-height:26px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.hint{margin:0;color:var(--ink-subtle);font-size:14px;line-height:20px}
+.score{margin:0;font-weight:600;color:var(--ink-muted)}
+.moves{max-height:240px;overflow:auto;margin:0;padding:var(--space-2) var(--space-2) var(--space-2) 36px;background:var(--bg-100);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:14px;line-height:22px;columns:2;color:var(--ink-muted)}
+.moves:empty{display:none}
+/* шах: дъската от токените */
+.cm-chessboard.default .board .square.white{fill:var(--board-light)}
+.cm-chessboard.default .board .square.black{fill:var(--board-dark)}
+.cm-chessboard.default.border-type-thin .board .border,.cm-chessboard.default.border-type-none .board .border{fill:var(--board-dark);stroke:var(--board-dark)}
+.cm-chessboard.default .coordinates .coordinate.black{fill:var(--board-light)}
+.cm-chessboard.default .coordinates .coordinate.white{fill:var(--board-dark)}
+.cm-chessboard .markers .marker.marker-dot,.cm-chessboard .marker-dot{fill:var(--bg-000);opacity:.35}
+/* го */
+.goban{width:100%;display:block}
+.goban .wood{fill:var(--goban);rx:0}
+.goban line{stroke:var(--goban-line);stroke-width:1.2}.goban .hoshi{fill:var(--goban-line)}
+.goban .stone.black{fill:var(--stone-black)}.goban .stone.white{fill:var(--stone-white);stroke:var(--goban-line);stroke-width:.6}
+.goban .stone.dead{opacity:.35}.goban .last.black{fill:var(--stone-white)}.goban .last.white{fill:var(--stone-black)}
+.goban .hit{fill:transparent;cursor:pointer}.goban .terr.black{fill:var(--stone-black)}.goban .terr.white{fill:var(--stone-white);stroke:var(--goban-line)}
+/* табла */
+.tabla{width:100%;display:block}
+.tabla .frame{fill:var(--bg-000)}.tabla .felt{fill:var(--tabla-felt)}.tabla .bar{fill:var(--bg-000)}
+.tabla .tri.a{fill:var(--tabla-point-a)}.tabla .tri.b{fill:var(--tabla-point-b)}.tabla .tri.target{fill:var(--board-highlight)}
+.tabla .tray{fill:var(--bg-200)}.tabla .tray.target{fill:var(--board-highlight)}
+.tabla .chk{stroke:var(--line);stroke-width:2;cursor:pointer}.tabla .chk.w{fill:var(--stone-white)}.tabla .chk.k{fill:var(--stone-black);stroke:var(--ink-subtle)}
+.tabla .chk.sel{stroke:var(--board-highlight);stroke-width:5}
+.tabla .cnt{font:700 18px var(--font-sans);text-anchor:middle;fill:var(--accent)}
+.tabla .num{font:600 11px var(--font-sans);text-anchor:middle;fill:var(--ink-subtle)}
+.tabla .offw{fill:var(--stone-white)}.tabla .offk{fill:var(--stone-black);stroke:var(--line)}
+.dice{display:flex;align-items:center;gap:var(--space-2);min-height:48px;flex-wrap:wrap;color:var(--ink)}
+.dice .die{width:44px;height:44px;stroke-width:1.6}.dice small{color:var(--ink-subtle);font-weight:600}
+/* карти */
+.sol-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-4)}
+.sol-top .status{margin:0;font-family:var(--font-display);font-size:20px;font-weight:700}
+.sol{background:var(--card-table);border-radius:var(--radius-md);padding:var(--space-4);--w:min(12vw,110px)}
+.sol .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1.2vw,14px)}
+.sol .tab{margin-top:var(--space-4);min-height:calc(var(--w)*3.8)}
+.sol .pile{position:relative;min-height:calc(var(--w)*1.4)}
+.card{aspect-ratio:5/7;border-radius:clamp(4px,.8vw,8px);background:#fff;position:relative;cursor:pointer;user-select:none;box-shadow:0 1px 3px #0006}
+.card img{width:100%;height:100%;display:block;pointer-events:none;border-radius:inherit}
+.card.back{background:repeating-linear-gradient(45deg,var(--accent) 0 6px,var(--accent-deep) 6px 12px);border:3px solid var(--stone-white)}
+.card.back i{position:absolute;inset:0;display:grid;place-items:center;color:var(--on-accent);font-style:normal;font-weight:700}
+.card.empty{background:transparent;border:2px dashed #ffffff55;color:#ffffffaa;display:grid;place-items:center;box-shadow:none;font-size:clamp(16px,3vw,28px)}
+.card.sel{outline:4px solid var(--board-highlight)}
+.pile .card{position:absolute;left:0;right:0;top:calc(var(--d)*clamp(6px,1.4vw,12px) + var(--u)*clamp(16px,3.8vw,34px))}
+.slot.gap{visibility:hidden}
+/* телефон и таблет */
+@media(max-width:1100px){.play{grid-template-columns:minmax(0,1fr)}.board-wrap{max-width:var(--board-max)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .rail{position:fixed;inset:auto 0 0 0;height:auto;z-index:10;padding:var(--space-1);flex-direction:row}
+ .rail .logo{display:none}
+ .rail .kd-nav{flex-direction:row;flex:1;justify-content:space-around;background:none}
+ .rail .kd-nav a{flex-direction:column;gap:2px;font-size:12px;line-height:14px;padding:var(--space-1);min-height:52px;justify-content:center}
+ main{padding:var(--space-4) var(--space-4) 88px}
+ .vhead h1{font-size:28px;line-height:34px}
+}
+@media(max-width:480px){.tiles{grid-template-columns:minmax(0,1fr)}}
