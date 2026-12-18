@@ -47,9 +47,10 @@ in `status.json`.
   To upgrade it, change that file in a pull request.
 - static status page
 - `kidoobi.io` (and `www.kidoobi.io`, redirected): static games site, the `dist/`
-  folder of SolidarityLab/kidoobi at the commit pinned in
-  `nodes/l-euro-pilot/KIDOOBI_COMMIT`. To update the site, change that file in a
-  pull request. Needs DNS A/AAAA records for both names pointing at this node.
+  folder of the `live` branch of SolidarityLab/kidoobi. `kidoobi-sync.timer`
+  checks that branch every 2 minutes and deploys when it moves, so publishing
+  the site = pushing to `live` (no PR here). Deployed commit:
+  `https://<node>/kidoobi.json`.
 
 Host hardening (user `csdt`, key-only SSH, no root login, UFW 22/80/443,
 fail2ban, unattended upgrades) was done once by hand on 2026-11-28.

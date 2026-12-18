@@ -1,0 +1,5 @@
+[Unit]
+Description=kidoobi.io: deploy the live branch of SolidarityLab/kidoobi
+[Service]
+Type=oneshot
+ExecStart=/srv/l-euro/kidoobi-sync.sh
