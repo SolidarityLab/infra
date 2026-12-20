@@ -40,8 +40,14 @@ kidoobi.io {
 		Referrer-Policy no-referrer
 	}
 	encode zstd gzip
-	root * /srv/kidoobi
-	file_server
+	# backend API (board-tree DB); everything else is the static site
+	handle /api/* {
+		reverse_proxy kidoobi-api:8080
+	}
+	handle {
+		root * /srv/kidoobi
+		file_server
+	}
 }
 
 www.kidoobi.io {

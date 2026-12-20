@@ -29,6 +29,20 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  kidoobi-api:
+    # kidoobi.io backend (PLO board-tree DB API), built on the node from the
+    # commit of SolidarityLab/kidoobi pinned in KIDOOBI_API_COMMIT (folder backend/).
+    build:
+      context: /opt/kidoobi-api-src/backend
+    image: kidoobi-api:local
+    restart: unless-stopped
+    # no published ports: Caddy proxies kidoobi.io/api/ to it
+    environment:
+      BOARDTREE_DIR: /data/boardtrees
+      CACHE_TREES: "96"
+    volumes:
+      - /srv/l-euro/data:/data:ro
+    mem_limit: 768m
   db:
     image: postgres:17
     restart: unless-stopped

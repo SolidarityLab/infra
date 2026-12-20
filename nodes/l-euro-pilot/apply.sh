@@ -40,6 +40,8 @@ install -m 755 "$HERE/kidoobi-sync.sh" "$D/kidoobi-sync.sh"
 install -m 644 "$HERE/kidoobi-sync.service" /etc/systemd/system/kidoobi-sync.service
 install -m 644 "$HERE/kidoobi-sync.timer" /etc/systemd/system/kidoobi-sync.timer
 install -m 700 "$HERE/backup.sh" "$D/backup.sh"
+# kidoobi.io backend (API source + board-tree DB); see that script.
+"$HERE/kidoobi-api.sh"
 if [ ! -f "$D/.env" ]; then
   ( umask 077
     printf 'POSTGRES_PASSWORD=%s\nDOMAIN=%s\n' "$(openssl rand -hex 24)" \
@@ -65,8 +67,11 @@ rm -f /srv/l-euro/kidoobi/.kidoobi-commit 2>/dev/null || true  # force one sync 
 # 5. Start / update the stack
 cd "$D"
 docker compose pull -q --ignore-buildable
-docker compose build -q api
+docker compose build -q api kidoobi-api
 docker compose up -d --remove-orphans
+if [ -f /srv/l-euro/data/.restart-kidoobi-api ]; then
+  docker compose restart kidoobi-api && rm -f /srv/l-euro/data/.restart-kidoobi-api
+fi
 # The Caddyfile is a bind mount of a file that install(1) replaces, so a running
 # container keeps the old copy: restart Caddy when the file differs from the
 # version it was last (re)started with.
@@ -87,5 +92,7 @@ code=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 10 --retry
 echo "https: $code"
 api=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-all-errors "https://$(cat "$HERE/DOMAIN")/v0/health" || true)
 echo "api: $api"
+kapi=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-all-errors "https://kidoobi.io/api/health" || true)
+echo "kidoobi api: $kapi"
 ufw status | sed -n '1,4p' || true
 [ "$code" = 200 ] && [ "$api" = 200 ]

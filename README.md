@@ -51,6 +51,13 @@ in `status.json`.
   checks that branch every 2 minutes and deploys when it moves, so publishing
   the site = pushing to `live` (no PR here). Deployed commit:
   `https://<node>/kidoobi.json`.
+- `kidoobi.io/api/`: kidoobi backend (container `kidoobi-api`, Node, no
+  published ports), built from the `backend/` folder of the SolidarityLab/kidoobi
+  commit pinned in `nodes/l-euro-pilot/KIDOOBI_API_COMMIT`. It serves the
+  read-only PLO board-tree DB (1,755 canonical flops, 168 MB), downloaded once
+  from the `boardtrees` data branch of SolidarityLab/kidoobi at the commit pinned
+  in `nodes/l-euro-pilot/BOARDTREES_COMMIT`, into `/srv/l-euro/data/boardtrees-<commit>`. To upgrade the API or the DB, change
+  those files in a pull request.
 
 Host hardening (user `csdt`, key-only SSH, no root login, UFW 22/80/443,
 fail2ban, unattended upgrades) was done once by hand on 2026-11-28.
