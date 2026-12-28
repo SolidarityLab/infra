@@ -43,6 +43,41 @@ services:
     volumes:
       - /srv/l-euro/data:/data:ro
     mem_limit: 768m
+  login:
+    # Test version of "Login with Levro", built on the node from the commit of
+    # SolidarityLab/kidoobi pinned in LOGIN_COMMIT (folder login/; see login.sh).
+    build:
+      context: /opt/login-src/login
+    image: levro-login:local
+    restart: unless-stopped
+    # no published ports: Caddy proxies id-test.syndical.eu to it
+    environment:
+      ISSUER: "https://id-test.syndical.eu"
+      CLIENTS_FILE: /config/clients.json
+    volumes:
+      - login_data:/data
+      - ./login/clients.json:/config/clients.json:ro
+    mem_limit: 192m
+  login-red:
+    image: levro-login:local
+    pull_policy: never   # the image is built by the service "login"
+    command: ["node", "demo/server.mjs"]
+    restart: unless-stopped
+    environment: { NAME: "Red site", ORIGIN: "https://red-test.syndical.eu", ISSUER: "https://id-test.syndical.eu", CLIENT_ID: "red-test", PORT: "8090" }
+    env_file: ./login/red.env
+    healthcheck: { disable: true }
+    depends_on: [login]
+    mem_limit: 128m
+  login-blue:
+    image: levro-login:local
+    pull_policy: never   # the image is built by the service "login"
+    command: ["node", "demo/server.mjs"]
+    restart: unless-stopped
+    environment: { NAME: "Blue site", ORIGIN: "https://blue-test.syndical.eu", ISSUER: "https://id-test.syndical.eu", CLIENT_ID: "blue-test", PORT: "8090" }
+    env_file: ./login/blue.env
+    healthcheck: { disable: true }
+    depends_on: [login]
+    mem_limit: 128m
   db:
     image: postgres:17
     restart: unless-stopped
@@ -58,6 +93,7 @@ services:
       interval: 10s
       retries: 5
 volumes:
+  login_data: {}
   caddy_data: {}
   caddy_config: {}
   pgdata: {}

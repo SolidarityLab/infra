@@ -32,6 +32,20 @@
 	}
 }
 
+# Test version of "Login with Levro" and its two demo sites. Do not add access logs here:
+# they would record who enters which site and when.
+id-test.syndical.eu {
+	reverse_proxy login:8090
+}
+
+red-test.syndical.eu {
+	reverse_proxy login-red:8090
+}
+
+blue-test.syndical.eu {
+	reverse_proxy login-blue:8090
+}
+
 # kidoobi.io games site (static files from nodes/l-euro-pilot/kidoobi/)
 kidoobi.io {
 	header {

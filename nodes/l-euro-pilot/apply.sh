@@ -42,6 +42,8 @@ install -m 644 "$HERE/kidoobi-sync.timer" /etc/systemd/system/kidoobi-sync.timer
 install -m 700 "$HERE/backup.sh" "$D/backup.sh"
 # kidoobi.io backend (API source + board-tree DB); see that script.
 "$HERE/kidoobi-api.sh"
+# "Login with Levro" test node and demo sites; see that script.
+"$HERE/login.sh"
 if [ ! -f "$D/.env" ]; then
   ( umask 077
     printf 'POSTGRES_PASSWORD=%s\nDOMAIN=%s\n' "$(openssl rand -hex 24)" \
@@ -67,7 +69,7 @@ rm -f /srv/l-euro/kidoobi/.kidoobi-commit 2>/dev/null || true  # force one sync 
 # 5. Start / update the stack
 cd "$D"
 docker compose pull -q --ignore-buildable
-docker compose build -q api kidoobi-api
+docker compose build -q api kidoobi-api login
 docker compose up -d --remove-orphans
 if [ -f /srv/l-euro/data/.restart-kidoobi-api ]; then
   docker compose restart kidoobi-api && rm -f /srv/l-euro/data/.restart-kidoobi-api
@@ -94,5 +96,7 @@ api=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-a
 echo "api: $api"
 kapi=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-all-errors "https://kidoobi.io/api/health" || true)
 echo "kidoobi api: $kapi"
+login=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-all-errors "https://id-test.syndical.eu/health" || true)
+echo "login test: $login"
 ufw status | sed -n '1,4p' || true
 [ "$code" = 200 ] && [ "$api" = 200 ]
