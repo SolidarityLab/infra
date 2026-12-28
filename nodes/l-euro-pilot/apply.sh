@@ -29,11 +29,12 @@ fi
 echo "l-euro source: $(git -C "$SRC" rev-parse --short HEAD)"
 
 # 3. Files
-install -d -m 755 "$D" "$D/site"
+install -d -m 755 "$D" "$D/site" "$D/syndical"
 install -d -m 700 "$D/backups"
 install -m 644 "$HERE/compose.yaml" "$D/compose.yaml"
 install -m 644 "$HERE/Caddyfile" "$D/Caddyfile"
 install -m 644 "$HERE/site/index.html" "$D/site/index.html"
+install -m 644 "$HERE/syndical/index.html" "$D/syndical/index.html"
 # kidoobi.io static site: kidoobi-sync.sh follows the `live` branch of
 # SolidarityLab/kidoobi (timer every 2 min); see that script.
 install -m 755 "$HERE/kidoobi-sync.sh" "$D/kidoobi-sync.sh"
