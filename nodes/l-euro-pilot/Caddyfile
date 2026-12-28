@@ -83,3 +83,24 @@ syndical.eu {
 www.syndical.eu {
 	redir https://syndical.eu{uri} permanent
 }
+
+# Levro, the person's wallet (static files, see levro.sh). Cards stay in the browser; the site has no server side.
+# Stored cards and passkeys are bound to this host name.
+l-euro.eu {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Content-Security-Policy "frame-ancestors 'none'"
+		Cache-Control no-cache
+	}
+	encode zstd gzip
+	root * /srv/levro
+	file_server {
+		hide .levro-commit
+	}
+}
+
+www.l-euro.eu {
+	redir https://l-euro.eu{uri} permanent
+}
