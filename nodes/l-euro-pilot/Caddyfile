@@ -53,3 +53,19 @@ kidoobi.io {
 www.kidoobi.io {
 	redir https://kidoobi.io{uri} permanent
 }
+
+# syndical.eu (placeholder page from nodes/l-euro-pilot/syndical/)
+syndical.eu {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+	encode zstd gzip
+	root * /srv/syndical
+	file_server
+}
+
+www.syndical.eu {
+	redir https://syndical.eu{uri} permanent
+}
