@@ -45,6 +45,8 @@ install -m 700 "$HERE/backup.sh" "$D/backup.sh"
 "$HERE/kidoobi-api.sh"
 # "Login with Levro" test node and demo sites; see that script.
 "$HERE/login.sh"
+# Levro wallet on l-euro.eu (static site); see that script.
+"$HERE/levro.sh"
 if [ ! -f "$D/.env" ]; then
   ( umask 077
     printf 'POSTGRES_PASSWORD=%s\nDOMAIN=%s\n' "$(openssl rand -hex 24)" \
@@ -99,5 +101,7 @@ kapi=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-
 echo "kidoobi api: $kapi"
 login=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-all-errors "https://id-test.syndical.eu/health" || true)
 echo "login test: $login"
+levro=$(curl -s -o /dev/null -w '%{http_code}' --retry 6 --retry-delay 5 --retry-all-errors "https://l-euro.eu/" || true)
+echo "levro: $levro"
 ufw status | sed -n '1,4p' || true
 [ "$code" = 200 ] && [ "$api" = 200 ]

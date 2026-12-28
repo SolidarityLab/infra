@@ -64,6 +64,9 @@ in `status.json`.
   from the `boardtrees` data branch of SolidarityLab/kidoobi at the commit pinned
   in `nodes/l-euro-pilot/BOARDTREES_COMMIT`, into `/srv/l-euro/data/boardtrees-<commit>`. To upgrade the API or the DB, change
   those files in a pull request.
+- `l-euro.eu` (and `www.l-euro.eu`, redirected): Levro, the person's wallet. Static site,
+  the `levro/dist/` folder of the SolidarityLab/kidoobi commit pinned in
+  `nodes/l-euro-pilot/LEVRO_COMMIT`; to upgrade it, change that file in a pull request.
 - `syndical.eu` (and `www.syndical.eu`, redirected): placeholder page from
   `nodes/l-euro-pilot/syndical/`.
 
