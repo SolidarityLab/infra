@@ -46,6 +46,12 @@ in `status.json`.
   the commit of SolidarityLab/L-euro pinned in `nodes/l-euro-pilot/LEURO_COMMIT`.
   To upgrade it, change that file in a pull request.
 - static status page
+- `id-test.syndical.eu`: test version of "Login with Levro" (container `login`),
+  with two demo sites, `red-test.syndical.eu` and `blue-test.syndical.eu`. Built
+  from the `login/` folder of the SolidarityLab/kidoobi commit pinned in
+  `nodes/l-euro-pilot/LOGIN_COMMIT`. Its data (volume `login_data`) is for tests
+  only and is not backed up. Do not turn on Caddy access logs for it: they would
+  record who enters which site and when.
 - `kidoobi.io` (and `www.kidoobi.io`, redirected): static games site, the `dist/`
   folder of the `live` branch of SolidarityLab/kidoobi. `kidoobi-sync.timer`
   checks that branch every 2 minutes and deploys when it moves, so publishing
@@ -58,12 +64,6 @@ in `status.json`.
   from the `boardtrees` data branch of SolidarityLab/kidoobi at the commit pinned
   in `nodes/l-euro-pilot/BOARDTREES_COMMIT`, into `/srv/l-euro/data/boardtrees-<commit>`. To upgrade the API or the DB, change
   those files in a pull request.
-- `id-test.syndical.eu`: test version of "Login with Levro" (container `login`),
-  with two demo sites, `red-test.syndical.eu` and `blue-test.syndical.eu`. Built
-  from the `login/` folder of the SolidarityLab/kidoobi commit pinned in
-  `nodes/l-euro-pilot/LOGIN_COMMIT`. Its data (volume `login_data`) is for tests
-  only and is not backed up. Do not turn on Caddy access logs for it: they would
-  record who enters which site and when.
 
 Host hardening (user `csdt`, key-only SSH, no root login, UFW 22/80/443,
 fail2ban, unattended upgrades) was done once by hand on 2026-11-28.
