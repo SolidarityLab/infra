@@ -11,6 +11,7 @@ services:
       - ./site:/srv/site:ro
       - ./kidoobi:/srv/kidoobi:ro
       - ./syndical:/srv/syndical:ro
+      - ./carecapital:/srv/carecapital:ro
       - ./levro:/srv/levro:ro
       - caddy_data:/data
       - caddy_config:/config

@@ -69,6 +69,8 @@ in `status.json`.
   `nodes/l-euro-pilot/LEVRO_COMMIT`; to upgrade it, change that file in a pull request.
 - `syndical.eu` (and `www.syndical.eu`, redirected): placeholder page from
   `nodes/l-euro-pilot/syndical/`.
+- `carecapital.tech` (and `www.carecapital.tech`, redirected): company page from
+  `nodes/l-euro-pilot/carecapital/`.
 
 Host hardening (user `csdt`, key-only SSH, no root login, UFW 22/80/443,
 fail2ban, unattended upgrades) was done once by hand on 2026-11-28.
