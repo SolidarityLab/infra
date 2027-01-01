@@ -84,6 +84,22 @@ www.syndical.eu {
 	redir https://syndical.eu{uri} permanent
 }
 
+# carecapital.tech (static page from nodes/l-euro-pilot/carecapital/, no cookies, no third parties)
+carecapital.tech {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+	encode zstd gzip
+	root * /srv/carecapital
+	file_server
+}
+
+www.carecapital.tech {
+	redir https://carecapital.tech{uri} permanent
+}
+
 # Levro, the person's wallet (static files, see levro.sh). Cards stay in the browser; the site has no server side.
 # Stored cards and passkeys are bound to this host name.
 l-euro.eu {
